@@ -3,257 +3,280 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <link rel="stylesheet" href="./css/styles.css" />
+
     <title>Quiz</title>
   </head>
 
-  <body>
-    <main>
-      <h1>Quiz</h1>
-      <p>Teste seus conhecimentos com nosso quiz!</p>
+  <body class="quiz-page">
+    <main class="quiz">
+      <h1 class="quiz__title">Quiz</h1>
+      <p class="quiz__subtitle">Teste seus conhecimentos com nosso quiz!</p>
 
-      <div>
-        <p>Pontuaçao: <span id="score">0</span></p>
-      </div>
-
-      <button id="start-quiz">Iniciar Quiz</button>
-
-      <div id="question-1">
-        <h2>Questão 1</h2>
-        <p>Qual é o maior órgão do corpo humano?</p>
-        <button>
-          <p>Fígado</p>
-        </button>
-        <button>
-          <p>Cérebro</p>
-        </button>
-        <button>
-          <p>Pele</p>
-        </button>
-        <button>
-          <p>Pulmão</p>
-        </button>
-        <button>
-          <p>Intestino</p>
-        </button>
-        <button>
-          <p>Coração</p>
-        </button>
-      </div>
-
-      <div id="question-2">
-        <h2>Questão 2</h2>
-        <p>Em qual país fica a cidade de Machu Picchu?</p>
-        <button>
-          <p>México</p>
-        </button>
-        <button>
-          <p>Peru</p>
-        </button>
-        <button>
-          <p>Chile</p>
-        </button>
-        <button>
-          <p>Colômbia</p>
-        </button>
-        <button>
-          <p>Bolívia</p>
-        </button>
-        <button>
-          <p>Equador</p>
-        </button>
-      </div>
-
-      <div id="question-3">
-        <h2>Questão 3</h2>
-        <p>Qual elemento químico tem o símbolo Fe?</p>
-        <button>
-          <p>Flúor</p>
-        </button>
-        <button>
-          <p>Fósforo</p>
-        </button>
-        <button>
-          <p>Ferro</p>
-        </button>
-        <button>
-          <p>Frâncio</p>
-        </button>
-        <button>
-          <p>Fermio</p>
-        </button>
-        <button>
-          <p>Férmio</p>
-        </button>
-      </div>
-
-      <div id="question-4">
-        <h2>Questão 4</h2>
-        <p>Quem escreveu o livro 'Dom Casmurro'?</p>
-        <button>
-          <p>José de Alencar</p>
-        </button>
-        <button>
-          <p>Clarice Lispector</p>
-        </button>
-        <button>
-          <p>Machado de Assis</p>
-        </button>
-        <button>
-          <p>Graciliano Ramos</p>
-        </button>
-        <button>
-          <p>Monteiro Lobato</p>
-        </button>
-        <button>
-          <p>Jorge Amado</p>
-        </button>
-      </div>
-
-      <div id="question-5">
-        <h2>Questão 5</h2>
-        <p>Qual é o resultado da soma dos ângulos internos de um hexágono?</p>
-        <button>
-          <p>360°</p>
-        </button>
-        <button>
-          <p>540°</p>
-        </button>
-        <button>
-          <p>600°</p>
-        </button>
-        <button>
-          <p>720°</p>
-        </button>
-        <button>
-          <p>900°</p>
-        </button>
-        <button>
-          <p>1080°</p>
-        </button>
-      </div>
-
-      <div id="question-6">
-        <h2>Questão 6</h2>
-        <p>
-          Qual planeta possui o maior número de luas confirmadas atualmente?
+      <div class="quiz__scoreboard">
+        <p class="quiz__score-label">
+          Pontuação: <span class="quiz__score-value" id="score">0</span>
         </p>
-        <button>
-          <p>Júpiter</p>
-        </button>
-        <button>
-          <p>Saturno</p>
-        </button>
-        <button>
-          <p>Urano</p>
-        </button>
-        <button>
-          <p>Netuno</p>
-        </button>
-        <button>
-          <p>Marte</p>
-        </button>
-        <button>
-          <p>Mercúrio</p>
-        </button>
       </div>
 
-      <div id="question-7">
-        <h2>Questão 7</h2>
-        <p>Em que ano ocorreu a Proclamação da República no Brasil?</p>
-        <button>
-          <p>1822</p>
-        </button>
-        <button>
-          <p>1888</p>
-        </button>
-        <button>
-          <p>1889</p>
-        </button>
-        <button>
-          <p>1891</p>
-        </button>
-        <button>
-          <p>1900</p>
-        </button>
-        <button>
-          <p>1930</p>
-        </button>
-      </div>
+      <button class="quiz__start-btn" id="start-quiz" type="button">
+        Iniciar Quiz
+      </button>
 
-      <div id="question-8">
-        <h2>Questão 8</h2>
-        <p>
-          Qual destes países não faz parte da Escandinávia em sua definição
-          geográfica tradicional?
-        </p>
-        <button>
-          <p>Noruega</p>
-        </button>
-        <button>
-          <p>Suécia</p>
-        </button>
-        <button>
-          <p>Dinamarca</p>
-        </button>
-        <button>
-          <p>Finlândia</p>
-        </button>
-        <button>
-          <p>Nenhum deles fazem parte</p>
-        </button>
-        <button>
-          <p>Todos fazem parte</p>
-        </button>
-      </div>
+      <!-- PERGUNTAS -->
+      <div class="quiz__questions">
+        <div class="quiz__question" id="question-1">
+          <h2 class="quiz__question-number">Questão 1</h2>
+          <p class="quiz__question-text">
+            Qual é o maior órgão do corpo humano?
+          </p>
+          <button class="quiz__option" type="button">
+            <p class="quiz__option-text">Fígado</p>
+          </button>
+          <button class="quiz__option" type="button">
+            <p class="quiz__option-text">Cérebro</p>
+          </button>
+          <button class="quiz__option" type="button">
+            <p class="quiz__option-text">Pele</p>
+          </button>
+          <button class="quiz__option" type="button">
+            <p class="quiz__option-text">Pulmão</p>
+          </button>
+          <button class="quiz__option" type="button">
+            <p class="quiz__option-text">Intestino</p>
+          </button>
+          <button class="quiz__option" type="button">
+            <p class="quiz__option-text">Coração</p>
+          </button>
+        </div>
 
-      <div id="question-9">
-        <h2>Questão 9</h2>
-        <p>Qual é a principal função das mitocôndrias nas células?</p>
-        <button>
-          <p>Produzir proteínas</p>
-        </button>
-        <button>
-          <p>Armazenar informações genéticas</p>
-        </button>
-        <button>
-          <p>Realizar a respiração celular</p>
-        </button>
-        <button>
-          <p>Controlar a divisão celular</p>
-        </button>
-        <button>
-          <p>Produzir anticorpos</p>
-        </button>
-        <button>
-          <p>Armazenar água</p>
-        </button>
-      </div>
+        <div class="quiz__question" id="question-2">
+          <h2 class="quiz__question-number">Questão 2</h2>
+          <p class="quiz__question-text">
+            Em qual país fica a cidade de Machu Picchu?
+          </p>
+          <button class="quiz__option" type="button">
+            <p class="quiz__option-text">México</p>
+          </button>
+          <button class="quiz__option" type="button">
+            <p class="quiz__option-text">Peru</p>
+          </button>
+          <button class="quiz__option" type="button">
+            <p class="quiz__option-text">Chile</p>
+          </button>
+          <button class="quiz__option" type="button">
+            <p class="quiz__option-text">Colômbia</p>
+          </button>
+          <button class="quiz__option" type="button">
+            <p class="quiz__option-text">Bolívia</p>
+          </button>
+          <button class="quiz__option" type="button">
+            <p class="quiz__option-text">Equador</p>
+          </button>
+        </div>
 
-      <div id="question-10">
-        <h2>Questão 10</h2>
-        <p>
-          Qual tratado encerrou oficialmente a Primeira Guerra Mundial entre a
-          Alemanha e os Aliados?
-        </p>
-        <button>
-          <p>Tratato de Tordesilhas</p>
-        </button>
-        <button>
-          <p>Tratato de Versalhes</p>
-        </button>
-        <button>
-          <p>Tratato de Utrecht</p>
-        </button>
-        <button>
-          <p>Tratato de Paris</p>
-        </button>
-        <button>
-          <p>Tratato de Viena</p>
-        </button>
-        <button>
-          <p>Tratato de Roma</p>
-        </button>
+        <div class="quiz__question" id="question-3">
+          <h2 class="quiz__question-number">Questão 3</h2>
+          <p class="quiz__question-text">
+            Qual elemento químico tem o símbolo Fe?
+          </p>
+          <button class="quiz__option" type="button">
+            <p class="quiz__option-text">Flúor</p>
+          </button>
+          <button class="quiz__option" type="button">
+            <p class="quiz__option-text">Fósforo</p>
+          </button>
+          <button class="quiz__option" type="button">
+            <p class="quiz__option-text">Ferro</p>
+          </button>
+          <button class="quiz__option" type="button">
+            <p class="quiz__option-text">Frâncio</p>
+          </button>
+          <button class="quiz__option" type="button">
+            <p class="quiz__option-text">Fermio</p>
+          </button>
+          <button class="quiz__option" type="button">
+            <p class="quiz__option-text">Férmio</p>
+          </button>
+        </div>
+
+        <div class="quiz__question" id="question-4">
+          <h2 class="quiz__question-number">Questão 4</h2>
+          <p class="quiz__question-text">
+            Quem escreveu o livro 'Dom Casmurro'?
+          </p>
+          <button class="quiz__option" type="button">
+            <p class="quiz__option-text">José de Alencar</p>
+          </button>
+          <button class="quiz__option" type="button">
+            <p class="quiz__option-text">Clarice Lispector</p>
+          </button>
+          <button class="quiz__option" type="button">
+            <p class="quiz__option-text">Machado de Assis</p>
+          </button>
+          <button class="quiz__option" type="button">
+            <p class="quiz__option-text">Graciliano Ramos</p>
+          </button>
+          <button class="quiz__option" type="button">
+            <p class="quiz__option-text">Monteiro Lobato</p>
+          </button>
+          <button class="quiz__option" type="button">
+            <p class="quiz__option-text">Jorge Amado</p>
+          </button>
+        </div>
+
+        <div class="quiz__question" id="question-5">
+          <h2 class="quiz__question-number">Questão 5</h2>
+          <p class="quiz__question-text">
+            Qual é o resultado da soma dos ângulos internos de um hexágono?
+          </p>
+          <button class="quiz__option" type="button">
+            <p class="quiz__option-text">360°</p>
+          </button>
+          <button class="quiz__option" type="button">
+            <p class="quiz__option-text">540°</p>
+          </button>
+          <button class="quiz__option" type="button">
+            <p class="quiz__option-text">600°</p>
+          </button>
+          <button class="quiz__option" type="button">
+            <p class="quiz__option-text">720°</p>
+          </button>
+          <button class="quiz__option" type="button">
+            <p class="quiz__option-text">900°</p>
+          </button>
+          <button class="quiz__option" type="button">
+            <p class="quiz__option-text">1080°</p>
+          </button>
+        </div>
+
+        <div class="quiz__question" id="question-6">
+          <h2 class="quiz__question-number">Questão 6</h2>
+          <p class="quiz__question-text">
+            Qual planeta possui o maior número de luas confirmadas atualmente?
+          </p>
+          <button class="quiz__option" type="button">
+            <p class="quiz__option-text">Júpiter</p>
+          </button>
+          <button class="quiz__option" type="button">
+            <p class="quiz__option-text">Saturno</p>
+          </button>
+          <button class="quiz__option" type="button">
+            <p class="quiz__option-text">Urano</p>
+          </button>
+          <button class="quiz__option" type="button">
+            <p class="quiz__option-text">Netuno</p>
+          </button>
+          <button class="quiz__option" type="button">
+            <p class="quiz__option-text">Marte</p>
+          </button>
+          <button class="quiz__option" type="button">
+            <p class="quiz__option-text">Mercúrio</p>
+          </button>
+        </div>
+
+        <div class="quiz__question" id="question-7">
+          <h2 class="quiz__question-number">Questão 7</h2>
+          <p class="quiz__question-text">
+            Em que ano ocorreu a Proclamação da República no Brasil?
+          </p>
+          <button class="quiz__option" type="button">
+            <p class="quiz__option-text">1822</p>
+          </button>
+          <button class="quiz__option" type="button">
+            <p class="quiz__option-text">1888</p>
+          </button>
+          <button class="quiz__option" type="button">
+            <p class="quiz__option-text">1889</p>
+          </button>
+          <button class="quiz__option" type="button">
+            <p class="quiz__option-text">1891</p>
+          </button>
+          <button class="quiz__option" type="button">
+            <p class="quiz__option-text">1900</p>
+          </button>
+          <button class="quiz__option" type="button">
+            <p class="quiz__option-text">1930</p>
+          </button>
+        </div>
+
+        <div class="quiz__question" id="question-8">
+          <h2 class="quiz__question-number">Questão 8</h2>
+          <p class="quiz__question-text">
+            Qual destes países não faz parte da Escandinávia em sua definição
+            geográfica tradicional?
+          </p>
+          <button class="quiz__option" type="button">
+            <p class="quiz__option-text">Noruega</p>
+          </button>
+          <button class="quiz__option" type="button">
+            <p class="quiz__option-text">Suécia</p>
+          </button>
+          <button class="quiz__option" type="button">
+            <p class="quiz__option-text">Dinamarca</p>
+          </button>
+          <button class="quiz__option" type="button">
+            <p class="quiz__option-text">Finlândia</p>
+          </button>
+          <button class="quiz__option" type="button">
+            <p class="quiz__option-text">Nenhum deles fazem parte</p>
+          </button>
+          <button class="quiz__option" type="button">
+            <p class="quiz__option-text">Todos fazem parte</p>
+          </button>
+        </div>
+
+        <div class="quiz__question" id="question-9">
+          <h2 class="quiz__question-number">Questão 9</h2>
+          <p class="quiz__question-text">
+            Qual é a principal função das mitocôndrias nas células?
+          </p>
+          <button class="quiz__option" type="button">
+            <p class="quiz__option-text">Produzir proteínas</p>
+          </button>
+          <button class="quiz__option" type="button">
+            <p class="quiz__option-text">Armazenar informações genéticas</p>
+          </button>
+          <button class="quiz__option" type="button">
+            <p class="quiz__option-text">Realizar a respiração celular</p>
+          </button>
+          <button class="quiz__option" type="button">
+            <p class="quiz__option-text">Controlar a divisão celular</p>
+          </button>
+          <button class="quiz__option" type="button">
+            <p class="quiz__option-text">Produzir anticorpos</p>
+          </button>
+          <button class="quiz__option" type="button">
+            <p class="quiz__option-text">Armazenar água</p>
+          </button>
+        </div>
+
+        <div class="quiz__question" id="question-10">
+          <h2 class="quiz__question-number">Questão 10</h2>
+          <p class="quiz__question-text">
+            Qual tratado encerrou oficialmente a Primeira Guerra Mundial entre a
+            Alemanha e os Aliados?
+          </p>
+          <button class="quiz__option" type="button">
+            <p class="quiz__option-text">Tratato de Tordesilhas</p>
+          </button>
+          <button class="quiz__option" type="button">
+            <p class="quiz__option-text">Tratato de Versalhes</p>
+          </button>
+          <button class="quiz__option" type="button">
+            <p class="quiz__option-text">Tratato de Utrecht</p>
+          </button>
+          <button class="quiz__option" type="button">
+            <p class="quiz__option-text">Tratato de Paris</p>
+          </button>
+          <button class="quiz__option" type="button">
+            <p class="quiz__option-text">Tratato de Viena</p>
+          </button>
+          <button class="quiz__option" type="button">
+            <p class="quiz__option-text">Tratato de Roma</p>
+          </button>
+        </div>
       </div>
     </main>
-  </body>
 </html>
