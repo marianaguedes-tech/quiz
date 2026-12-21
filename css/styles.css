@@ -115,7 +115,7 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* Botão iniciar */
+/* Botões principais */
 .quiz__btn {
   appearance: none;
   cursor: pointer;
@@ -152,20 +152,16 @@
   transform: translateY(1px);
 }
 
+.quiz__btn--hidden {
+  display: none;
+}
+
 /* Janela do palco: oculta por padrão até o quiz iniciar */
 .quiz__questions {
   display: none;
   width: 100%;
   overflow: hidden;
   padding: 4px 0 8px;
-}
-
-/* Trilho horizontal dos cards (apenas quando aberto ou usando track interno) */
-.quiz__questions-track {
-  display: flex;
-  flex-direction: row;
-  align-items: flex-start;
-  gap: 0;
 }
 
 .quiz__questions--open {
@@ -175,9 +171,21 @@
   gap: 0;
 }
 
-/* Cada card ocupa 100% da largura do palco (nunca empilha em coluna) */
+/* Trilho horizontal interno opcional (caso você envolva os cards no JS) */
+.quiz__questions-track {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 0;
+  width: 100%;
+  transform: translateX(calc(var(--quiz-step) * -100%));
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Cada card ocupa 100% da largura do palco sem encolher dentro de flex/grid */
 .quiz__question {
   flex: 0 0 100%;
+  min-width: 0;
   width: 100%;
   padding: 20px 14px 22px;
   border-radius: var(--quiz-radius-panel);
@@ -220,6 +228,7 @@
 /* Alternativas */
 .quiz__option {
   position: relative;
+  min-width: 0;
   appearance: none;
   cursor: pointer;
   width: 100%;
