@@ -20,7 +20,11 @@ O principal objetivo do projeto foi praticar conceitos fundamentais de HTML, CSS
 
 ## 🔗 Acesso ao Projeto
 
-Pelo site: https://quiz-kappa-neon.vercel.app/
+
+Acesse a aplicação pelo link:
+
+👉 [**Jogar Quiz — Show do Milhão**](https://quiz-kappa-neon.vercel.app/)
+
 
 1. Clone este repositório:
    
