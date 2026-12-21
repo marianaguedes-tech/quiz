@@ -1,4 +1,3 @@
-
 // REFERÊNCIAS DOS ELEMENTOS
 const startQuizButton = document.querySelector("#start-quiz");
 const scoreboard = document.querySelector(".quiz__scoreboard");
@@ -17,7 +16,7 @@ const questions = [
   document.querySelector("#question-7"),
   document.querySelector("#question-8"),
   document.querySelector("#question-9"),
-  document.querySelector("#question-10")
+  document.querySelector("#question-10"),
 ];
 
 // ESTADO INICIAL
