@@ -37,10 +37,10 @@
           <button class="quiz__option">
             <p class="quiz__option-text">Cérebro</p>
           </button>
-          <button class="quiz__option" data-correct>
+          <button class="quiz__option" data-correct="true">
             <p class="quiz__option-text">Pele</p>
           </button>
-          <button class="quiz__option" >
+          <button class="quiz__option">
             <p class="quiz__option-text">Pulmão</p>
           </button>
           <button class="quiz__option">
@@ -56,19 +56,19 @@
           <p class="quiz__question-text">
             Em qual país fica a cidade de Machu Picchu?
           </p>
-          <button class="quiz__option" >
+          <button class="quiz__option">
             <p class="quiz__option-text">México</p>
           </button>
           <button class="quiz__option" data-correct>
             <p class="quiz__option-text">Peru</p>
           </button>
-          <button class="quiz__option" >
+          <button class="quiz__option">
             <p class="quiz__option-text">Chile</p>
           </button>
-          <button class="quiz__option" >
+          <button class="quiz__option">
             <p class="quiz__option-text">Colômbia</p>
           </button>
-          <button class="quiz__option" >
+          <button class="quiz__option">
             <p class="quiz__option-text">Bolívia</p>
           </button>
           <button class="quiz__option">
@@ -277,11 +277,15 @@
             <p class="quiz__option-text">Tratado de Roma</p>
           </button>
         </section>
-
-        <button class="quiz__btn" id="finish-quiz" type="button">
-          Finalizar Quiz
-        </button>
       </div>
+
+      <button
+        class="quiz__btn quiz__btn--hidden"
+        id="finish-quiz"
+        type="button"
+      >
+        Finalizar Quiz
+      </button>
     </main>
 
     <script src="scripts/quiz.js"></script>
