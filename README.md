@@ -20,6 +20,8 @@ O principal objetivo do projeto foi praticar conceitos fundamentais de HTML, CSS
 
 ## 🔗 Acesso ao Projeto
 
+Pelo site: https://quiz-kappa-neon.vercel.app/
+
 1. Clone este repositório:
    
    ```bash
