@@ -112,10 +112,23 @@
 .quiz__score-value {
   color: var(--quiz-gold);
   font-weight: 800;
-  font-variant-numeric: tabular-nums;
 }
 
-/* Botões principais */
+/* Resumo / feedback textual */
+.quiz__result {
+  display: none;
+  margin: 0;
+  text-align: center;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--quiz-gold);
+}
+
+.quiz__result--visible {
+  display: block;
+}
+
+/* Botões principais (#start-quiz e #finish-quiz) */
 .quiz__btn {
   appearance: none;
   cursor: pointer;
@@ -143,11 +156,6 @@
   box-shadow: 0 0 26px rgba(245, 197, 24, 0.55);
 }
 
-.quiz__btn:focus-visible {
-  outline: 3px solid var(--quiz-cyan);
-  outline-offset: 3px;
-}
-
 .quiz__btn:active {
   transform: translateY(1px);
 }
@@ -171,18 +179,7 @@
   gap: 0;
 }
 
-/* Trilho horizontal interno opcional (caso você envolva os cards no JS) */
-.quiz__questions-track {
-  display: flex;
-  flex-direction: row;
-  align-items: flex-start;
-  gap: 0;
-  width: 100%;
-  transform: translateX(calc(var(--quiz-step) * -100%));
-  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-/* Cada card ocupa 100% da largura do palco sem encolher dentro de flex/grid */
+/* Cada card ocupa 100% da largura do palco no trilho horizontal */
 .quiz__question {
   flex: 0 0 100%;
   min-width: 0;
@@ -199,6 +196,10 @@
   gap: 12px;
   transform: translateX(calc(var(--quiz-step) * -100%));
   transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.quiz__question--hidden {
+  display: none;
 }
 
 .quiz__question-number {
@@ -243,11 +244,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  transition:
-    transform 0.15s ease,
-    border-color 0.2s ease,
-    background 0.2s ease,
-    box-shadow 0.2s ease;
+  transition: transform 0.15s ease;
 }
 
 .quiz__option::before,
@@ -273,22 +270,12 @@
     inset 0 1px 0 rgba(255, 255, 255, 0.28);
 }
 
-.quiz__option:focus-visible {
-  outline: 3px solid var(--quiz-gold);
-  outline-offset: 2px;
-}
-
 .quiz__option:active {
   transform: scale(0.99);
 }
 
 /* Modificadores de estado */
-.quiz__question--hidden {
-  display: none;
-}
-
 .quiz__option:disabled,
-.quiz__option[aria-disabled="true"],
 .quiz__option--disabled {
   cursor: not-allowed;
   opacity: 0.45;
@@ -300,7 +287,6 @@
 }
 
 .quiz__option:disabled:hover,
-.quiz__option[aria-disabled="true"]:hover,
 .quiz__option--disabled:hover {
   border-color: rgba(184, 196, 230, 0.35);
   background: linear-gradient(180deg, #0d1338 0%, #070a21 100%);
@@ -309,15 +295,17 @@
 }
 
 .quiz__option:disabled .quiz__option-text,
-.quiz__option[aria-disabled="true"] .quiz__option-text,
 .quiz__option--disabled .quiz__option-text {
   color: var(--quiz-text-muted);
 }
 
-/* Resposta certa (mantém destaque mesmo se :disabled estiver ativo) */
+/* Resposta certa (fixa mesmo em :hover e :disabled) */
 .quiz__option--correct,
+.quiz__option--correct:hover,
 .quiz__option--correct:disabled,
-.quiz__option--correct[aria-disabled="true"] {
+.quiz__option--correct:disabled:hover,
+.quiz__option--correct.quiz__option--disabled,
+.quiz__option--correct.quiz__option--disabled:hover {
   opacity: 1;
   filter: none;
   cursor: default;
@@ -330,15 +318,20 @@
 }
 
 .quiz__option--correct .quiz__option-text,
-.quiz__option--correct:disabled .quiz__option-text {
+.quiz__option--correct:hover .quiz__option-text,
+.quiz__option--correct:disabled .quiz__option-text,
+.quiz__option--correct:disabled:hover .quiz__option-text {
   color: #ffffff;
   font-weight: 700;
 }
 
-/* Resposta errada (mantém destaque mesmo se :disabled estiver ativo) */
+/* Resposta errada (fixa mesmo em :hover e :disabled) */
 .quiz__option--wrong,
+.quiz__option--wrong:hover,
 .quiz__option--wrong:disabled,
-.quiz__option--wrong[aria-disabled="true"] {
+.quiz__option--wrong:disabled:hover,
+.quiz__option--wrong.quiz__option--disabled,
+.quiz__option--wrong.quiz__option--disabled:hover {
   opacity: 1;
   filter: none;
   cursor: default;
@@ -351,14 +344,18 @@
 }
 
 .quiz__option--wrong .quiz__option-text,
-.quiz__option--wrong:disabled .quiz__option-text {
+.quiz__option--wrong:hover .quiz__option-text,
+.quiz__option--wrong:disabled .quiz__option-text,
+.quiz__option--wrong:disabled:hover .quiz__option-text {
   color: #fff5f6;
   font-weight: 700;
 }
 
 /* Opção selecionada antes da revelação */
 .quiz__option--selected,
-.quiz__option--selected:disabled {
+.quiz__option--selected:hover,
+.quiz__option--selected:disabled,
+.quiz__option--selected:disabled:hover {
   opacity: 1;
   filter: none;
   border-color: var(--quiz-amber);
@@ -389,6 +386,10 @@
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 14px 16px;
+  }
+
+  .quiz__question--hidden {
+    display: none;
   }
 
   .quiz__question-number {
@@ -440,6 +441,10 @@
     border-radius: 28px;
     column-gap: 56px;
     row-gap: 18px;
+  }
+
+  .quiz__question--hidden {
+    display: none;
   }
 
   .quiz__question-text {
